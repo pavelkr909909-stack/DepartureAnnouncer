@@ -1,0 +1,11 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+# Android / Gradle build folders
+**/build/
+**/.gradle/
+**/captures/
+**/.idea/
+*.iml
+local.properties
+
