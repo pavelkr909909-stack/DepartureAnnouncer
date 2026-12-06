@@ -102,10 +102,12 @@ class AnnounceService : Service(), TextToSpeech.OnInitListener {
         if (!ttsReady) return
         val min = Calendar.getInstance().get(Calendar.MINUTE)
         var left = depart - min
-        var hour = 0
-        if (left < 0) { left += 60; hour = 1 }
-        var text = "ola! Current is $min and it is $left left"
-        if (hour != 0) text += " and plus hour"
+        var overHour = 0                       // 1 = the departure is after the next full hour
+        if (left < 0) { left += 60; overHour = 1 }
+        val text = if (overHour == 1)
+            "ola! Current is $min and there are $left minutes left and we go over the full hour"
+        else
+            "ola! Current is $min and it is $left left"
 
         val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)

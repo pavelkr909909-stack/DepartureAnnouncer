@@ -9,18 +9,24 @@ import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
+import android.text.Editable
 import android.text.InputType
+import android.text.TextWatcher
 import android.view.Gravity
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Spinner
 import android.widget.TextView
+import java.util.Calendar
 
 class MainActivity : Activity() {
 
     private lateinit var depart: EditText
+    private lateinit var addMin: EditText
+    private lateinit var useAdd: CheckBox
     private lateinit var every: Spinner
     private lateinit var toggle: Button
     private lateinit var status: TextView
@@ -43,6 +49,26 @@ class MainActivity : Activity() {
             setText("45")
         }
         root.addView(depart)
+
+        root.addView(label("Add minutes to the current minute (optional)"))
+        addMin = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_NUMBER
+            hint = "empty = not used"
+        }
+        root.addView(addMin)
+
+        useAdd = CheckBox(this).apply {
+            text = "Departure minute = current minute + this value"
+            isChecked = false
+        }
+        root.addView(useAdd)
+
+        // typing a value ticks the checkbox, clearing the box unticks it
+        addMin.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) { useAdd.isChecked = !s.isNullOrBlank() }
+        })
 
         root.addView(label("Repeat every"))
         every = Spinner(this).apply {
@@ -73,8 +99,22 @@ class MainActivity : Activity() {
     }
 
     private fun startAnnouncing() {
-        val d = depart.text.toString().toIntOrNull()
-        if (d == null || d !in 0..59) { status.text = "Enter a minute between 0 and 59."; return }
+        val d: Int
+        var note: String? = null
+        if (useAdd.isChecked) {
+            val add = addMin.text.toString().toIntOrNull()
+            if (add == null) { status.text = "Enter minutes to add, or untick the box."; return }
+            if (add !in 0..59) { status.text = "Enter minutes to add between 0 and 59."; return }
+            val nowMin = Calendar.getInstance().get(Calendar.MINUTE)
+            val sum = nowMin + add
+            d = sum % 60
+            note = "Now $nowMin + $add = $sum, departure minute $d" +
+                if (sum > 59) " (over the full hour)" else ""
+        } else {
+            val old = depart.text.toString().toIntOrNull()
+            if (old == null || old !in 0..59) { status.text = "Enter a minute between 0 and 59."; return }
+            d = old
+        }
 
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
@@ -94,12 +134,15 @@ class MainActivity : Activity() {
             } catch (_: Exception) {}
         }
 
+        depart.setText(d.toString())   // show the calculated minute in the old box
+
         val i = Intent(this, AnnounceService::class.java)
             .putExtra(AnnounceService.EXTRA_DEPART, d)
             .putExtra(AnnounceService.EXTRA_EVERY, intervals[every.selectedItemPosition])
         startForegroundService(i)
         AnnounceService.running = true
         refresh()
+        if (note != null) status.text = "Running. $note"
     }
 
     private fun stopAnnouncing() {
