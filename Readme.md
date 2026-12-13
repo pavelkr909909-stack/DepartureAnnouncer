@@ -20,16 +20,18 @@ The following features are scoped for upcoming iterations to improve user experi
 | **BL-02** | **Add Railway Sound** | Add file picker for mp3 files that will be played before announsement . | High |
 
 
-\
-\
-
-
+ 
 <br>
-
 <br>
-
 <br>
-
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 <br>
 
   
@@ -39,8 +41,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 
 ## 5 Manual tests Sunny Day/Rainy Day
-# Departure announcer: manual test plan
-
+ 
 ## Common preconditions (apply to every test unless stated)
 
 - Android 13+ device (repeat key tests on Android 12 or lower)
