@@ -60,7 +60,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ---
 
-# Sunny day (happy path)
+#### Sunny day (happy path)
 
 ## S1. First launch defaults
 
@@ -196,7 +196,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ---
 
-# Rainy day (negative, edge and environment)
+##### Rainy day (negative, edge and environment)
 
 ## R1. Invalid departure minute
 
