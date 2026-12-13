@@ -64,7 +64,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
  S1. First launch defaults
 
-####**Precondition:** fresh install, app data cleared.
+#### **Precondition:** fresh install, app data cleared.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -77,7 +77,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
  S2. Start with an absolute departure minute
 
-####**Precondition:** notification permission granted, battery-optimization prompt accepted, current time about :10.
+#### **Precondition:** notification permission granted, battery-optimization prompt accepted, current time about :10.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -90,7 +90,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
  S3. Add-minutes mode
 
-####**Precondition:** as S2.
+#### **Precondition:** as S2.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -102,7 +102,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
  S4. Repeat interval of 5 minutes
 
-####**Precondition:** as in S2.
+#### **Precondition:** as in S2.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -113,7 +113,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
  S5. Auto-switch to 1-minute interval
 
-####**Precondition:** auto-switch ticked, repeat 5 minutes.
+#### **Precondition:** auto-switch ticked, repeat 5 minutes.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -124,7 +124,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
  S6. File 1 plays before each announcement
 
-####**Precondition:** none beyond common.
+#### **Precondition:** none beyond common.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -135,7 +135,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
  S7. File 2 plays once at 10 minutes or less
 
-####**Precondition:** File 1 = `chime.mp3`, File 2 = `alert.mp3`, both ticked.
+#### **Precondition:** File 1 = `chime.mp3`, File 2 = `alert.mp3`, both ticked.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -146,7 +146,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
  S8. Screen off and locked
 
-####**Precondition:** as S2, repeat 1 minute.
+#### **Precondition:** as S2, repeat 1 minute.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -156,7 +156,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
  S9. Stop from the app
 
-####**Precondition:** service running.
+#### **Precondition:** service running.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -166,7 +166,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
  S10. Stop from the notification
 
-####**Precondition:** service running.
+#### **Precondition:** service running.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -176,7 +176,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
  S11. Settings persistence
 
-####**Precondition:** Files 1 and 2 picked and ticked.
+#### **Precondition:** Files 1 and 2 picked and ticked.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -186,7 +186,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
  S12. Over the full hour wording
 
-####**Precondition:** current time is about :50.
+#### **Precondition:** current time is about :50.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -200,7 +200,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R1. Invalid departure minute
 
-####**Precondition:** app open, service stopped.
+#### **Precondition:** app open, service stopped.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -211,7 +211,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R2. Invalid add-minutes input
 
-####**Precondition:** app open, service stopped.
+#### **Precondition:** app open, service stopped.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -221,7 +221,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R3. Notification permission denied (Android 13+)
 
-####**Precondition:** fresh install.
+#### **Precondition:** fresh install.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -232,7 +232,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R4. Battery-optimization prompt declined
 
-####**Precondition:** battery optimization not yet exempted.
+#### **Precondition:** battery optimization not yet exempted.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -242,7 +242,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R5. Auto-switch warning dialog
 
-####**Precondition:** auto-switch ticked.
+#### **Precondition:** auto-switch ticked.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -253,7 +253,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R6. Auto-switch off
 
-####**Precondition:** auto-switch unticked (confirmed), repeat 5 minutes.
+#### **Precondition:** auto-switch unticked (confirmed), repeat 5 minutes.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -263,7 +263,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R7. File picker cancelled
 
-####**Precondition:** app open.
+#### **Precondition:** app open.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -273,7 +273,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R8. Unplayable or wrong file type
 
-####**Precondition:** a `.txt` file and a corrupt `.mp3` on the device.
+#### **Precondition:** a `.txt` file and a corrupt `.mp3` on the device.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -283,7 +283,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R9. Source file deleted after picking
 
-####**Precondition:** `chime.mp3` picked as File 1.
+#### **Precondition:** `chime.mp3` picked as File 1.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -293,7 +293,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R10. Replacing a picked file
 
-####**Precondition:** `chime.mp3` picked as File 1.
+#### **Precondition:** `chime.mp3` picked as File 1.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -303,7 +303,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R11. Other audio playing
 
-####**Precondition:** music playing in another app.
+#### **Precondition:** music playing in another app.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -313,7 +313,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R12. Phone call or other focus-taking app
 
-####**Precondition:** service running.
+#### **Precondition:** service running.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -323,7 +323,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R13. Silent or zero volume
 
-####**Precondition:** media volume set to 0.
+#### **Precondition:** media volume set to 0.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -333,7 +333,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R14. No text-to-speech engine
 
-####**Precondition:** TTS engine disabled in system settings (or none installed).
+#### **Precondition:** TTS engine disabled in system settings (or none installed).
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -343,7 +343,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R15. Boundary minutes
 
-####**Precondition:** app open, service stopped.
+#### **Precondition:** app open, service stopped.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -353,7 +353,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R16. Pressing Start twice or changing values while running
 
-####**Precondition:** service running.
+#### **Precondition:** service running.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -363,7 +363,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R17. Long run with screen off
 
-####**Precondition:** battery optimization allowed.
+#### **Precondition:** battery optimization allowed.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -373,7 +373,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R18. Screen rotation and leaving the app
 
-####**Precondition:** service running.
+#### **Precondition:** service running.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -386,7 +386,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R19. Device reboot
 
-####**Precondition:** service running.
+#### **Precondition:** service running.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
@@ -396,7 +396,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ## R20. Rapid toggling
 
-####**Precondition:** valid departure minute set.
+#### **Precondition:** valid departure minute set.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
