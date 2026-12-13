@@ -60,7 +60,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ---
 
-##### Sunny day (happy path)
+#### Sunny day (happy path)
 
  S1. First launch defaults
 
