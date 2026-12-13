@@ -34,14 +34,9 @@ The following features are scoped for upcoming iterations to improve user experi
 <br>
 <br>
 
-  
-  
-  
-  
 
 
-## 5 Manual tests Sunny Day/Rainy Day
-   
+   # 5 Manual tests Sunny Day/Rainy Day
 
 ## Common preconditions (apply to every test unless stated)
 
@@ -60,9 +55,11 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ---
 
-#### Sunny day (happy path)
+## Sunny day (happy path)
 
- S1. First launch defaults
+<br>
+
+### **S1. First launch defaults**
 
 #### **Precondition:** fresh install, app data cleared.
 
@@ -75,7 +72,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 5 | Check file boxes | Both say "No file selected" and are unticked | |
 | 6 | **Cleanup:** none | | |
 
- S2. Start with an absolute departure minute
+<br>
+
+### **S2. Start with an absolute departure minute**
 
 #### **Precondition:** notification permission granted, battery-optimization prompt accepted, current time about :10.
 
@@ -88,7 +87,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 5 | Wait 2 minutes | Same announcement every minute, left value drops by 1 each time | |
 | 6 | **Cleanup:** common | Service stops, notification is gone | |
 
- S3. Add-minutes mode
+<br>
+
+### **S3. Add-minutes mode**
 
 #### **Precondition:** as S2.
 
@@ -100,7 +101,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 4 | Check Left and listen | Left is 20, first announcement says 20 left | |
 | 5 | **Cleanup:** common | Service stops, notification is gone | |
 
- S4. Repeat interval of 5 minutes
+<br>
+
+### **S4. Repeat interval of 5 minutes**
 
 #### **Precondition:** as in S2.
 
@@ -111,7 +114,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 3 | Wait 5 minutes | Next announcement comes 5 minutes later (±2 s) and says 5 less left | |
 | 4 | **Cleanup:** common | Service stops, notification is gone | |
 
- S5. Auto-switch to 1-minute interval
+<br>
+
+### **S5. Auto-switch to 1-minute interval**
 
 #### **Precondition:** auto-switch ticked, repeat 5 minutes.
 
@@ -122,7 +127,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 3 | Wait until fewer than 10 remain | Announcements come every minute (at exactly 10 left it is still the 5-minute interval) | |
 | 4 | **Cleanup:** common | Service stops, notification is gone | |
 
- S6. File 1 plays before each announcement
+<br>
+
+### **S6. File 1 plays before each announcement**
 
 #### **Precondition:** none beyond common.
 
@@ -133,7 +140,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 3 | Wait for the next announcement | Chime then voice again | |
 | 4 | **Cleanup:** common, then untick File 1 | Service stops, File 1 unticked | |
 
- S7. File 2 plays once at 10 minutes or less
+<br>
+
+### **S7. File 2 plays once at 10 minutes or less**
 
 #### **Precondition:** File 1 = `chime.mp3`, File 2 = `alert.mp3`, both ticked.
 
@@ -144,7 +153,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 3 | Wait for the following announcements | Chime, then voice only; the alert does not repeat | |
 | 4 | **Cleanup:** common | Service stops, notification is gone | |
 
- S8. Screen off and locked
+<br>
+
+### **S8. Screen off and locked**
 
 #### **Precondition:** as S2, repeat 1 minute.
 
@@ -154,7 +165,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Lock the phone and wait 5 minutes | Announcements keep coming on time through the locked screen | |
 | 3 | **Cleanup:** unlock, stop the service | Service stops, notification is gone | |
 
- S9. Stop from the app
+<br>
+
+### **S9. Stop from the app**
 
 #### **Precondition:** service running.
 
@@ -164,7 +177,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Check the UI | Button is gray and says "Start announcing", status says "Stopped." | |
 | 3 | **Cleanup:** none | | |
 
- S10. Stop from the notification
+<br>
+
+### **S10. Stop from the notification**
 
 #### **Precondition:** service running.
 
@@ -174,7 +189,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Reopen the app | Shows "Start announcing" in gray | |
 | 3 | **Cleanup:** none | | |
 
- S11. Settings persistence
+<br>
+
+### **S11. Settings persistence**
 
 #### **Precondition:** Files 1 and 2 picked and ticked.
 
@@ -184,7 +201,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Untick File 2, force-stop, reopen | File 2 stays unticked | |
 | 3 | **Cleanup:** clear app data | App returns to first-run state | |
 
- S12. Over the full hour wording
+<br>
+
+### **S12. Over the full hour wording**
 
 #### **Precondition:** current time is about :50.
 
@@ -196,9 +215,13 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ---
 
-##### Rainy day (negative, edge and environment)
+<br>
 
-## R1. Invalid departure minute
+## Rainy day (negative, edge and environment)
+
+<br>
+
+### **R1. Invalid departure minute**
 
 #### **Precondition:** app open, service stopped.
 
@@ -209,7 +232,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 3 | Enter 99, press Start | Same message | |
 | 4 | **Cleanup:** reset the field to 45 | | |
 
-## R2. Invalid add-minutes input
+<br>
+
+### **R2. Invalid add-minutes input**
 
 #### **Precondition:** app open, service stopped.
 
@@ -219,7 +244,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Clear the field, tick the checkbox manually, press Start | Status "Enter minutes to add, or untick the box.", service does not start | |
 | 3 | **Cleanup:** untick the checkbox | | |
 
-## R3. Notification permission denied (Android 13+)
+<br>
+
+### **R3. Notification permission denied (Android 13+)**
 
 #### **Precondition:** fresh install.
 
@@ -230,7 +257,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 3 | Grant permission in system settings, press Start | Service runs normally | |
 | 4 | **Cleanup:** reset permissions, common | | |
 
-## R4. Battery-optimization prompt declined
+<br>
+
+### **R4. Battery-optimization prompt declined**
 
 #### **Precondition:** battery optimization not yet exempted.
 
@@ -240,7 +269,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Run 30 minutes with the screen off | Note whether announcements stay on time (compare with R17) | |
 | 3 | **Cleanup:** common | | |
 
-## R5. Auto-switch warning dialog
+<br>
+
+### **R5. Auto-switch warning dialog**
 
 #### **Precondition:** auto-switch ticked.
 
@@ -251,7 +282,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 3 | Re-tick | No dialog appears | |
 | 4 | **Cleanup:** re-tick auto-switch | | |
 
-## R6. Auto-switch off
+<br>
+
+### **R6. Auto-switch off**
 
 #### **Precondition:** auto-switch unticked (confirmed), repeat 5 minutes.
 
@@ -261,7 +294,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Wait through the next announcements | They stay at 5-minute intervals even under 10 minutes left | |
 | 3 | **Cleanup:** re-tick auto-switch, common | | |
 
-## R7. File picker cancelled
+<br>
+
+### **R7. File picker cancelled**
 
 #### **Precondition:** app open.
 
@@ -271,7 +306,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Press Back without choosing | No change to file name, checkbox or status, no crash | |
 | 3 | **Cleanup:** none | | |
 
-## R8. Unplayable or wrong file type
+<br>
+
+### **R8. Unplayable or wrong file type**
 
 #### **Precondition:** a `.txt` file and a corrupt `.mp3` on the device.
 
@@ -281,7 +318,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Press Start | No crash; file fails silently and the voice announcement still plays | |
 | 3 | **Cleanup:** untick the file, common | | |
 
-## R9. Source file deleted after picking
+<br>
+
+### **R9. Source file deleted after picking**
 
 #### **Precondition:** `chime.mp3` picked as File 1.
 
@@ -291,7 +330,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Press Start | Chime still plays, because the app keeps its own copy | |
 | 3 | **Cleanup:** clear app data | | |
 
-## R10. Replacing a picked file
+<br>
+
+### **R10. Replacing a picked file**
 
 #### **Precondition:** `chime.mp3` picked as File 1.
 
@@ -301,7 +342,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Press Start | Only the new audio plays | |
 | 3 | **Cleanup:** clear app data | | |
 
-## R11. Other audio playing
+<br>
+
+### **R11. Other audio playing**
 
 #### **Precondition:** music playing in another app.
 
@@ -311,7 +354,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Wait for the announcement to finish | Music returns to normal volume | |
 | 3 | **Cleanup:** stop the music, common | | |
 
-## R12. Phone call or other focus-taking app
+<br>
+
+### **R12. Phone call or other focus-taking app**
 
 #### **Precondition:** service running.
 
@@ -321,7 +366,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | End the call / close the app | Announcements continue or pause without breaking afterward (note behavior) | |
 | 3 | **Cleanup:** end the call, common | | |
 
-## R13. Silent or zero volume
+<br>
+
+### **R13. Silent or zero volume**
 
 #### **Precondition:** media volume set to 0.
 
@@ -331,7 +378,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Raise the volume | Sound returns at the next interval | |
 | 3 | **Cleanup:** restore volume | | |
 
-## R14. No text-to-speech engine
+<br>
+
+### **R14. No text-to-speech engine**
 
 #### **Precondition:** TTS engine disabled in system settings (or none installed).
 
@@ -341,7 +390,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Return to the app | Notification is gone, app shows "Start announcing" | |
 | 3 | **Cleanup:** re-enable the TTS engine | | |
 
-## R15. Boundary minutes
+<br>
+
+### **R15. Boundary minutes**
 
 #### **Precondition:** app open, service stopped.
 
@@ -351,7 +402,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Stop, set departure = current minute - 1, press Start | Left 59, with "we go over the full hour" wording | |
 | 3 | **Cleanup:** common | | |
 
-## R16. Pressing Start twice or changing values while running
+<br>
+
+### **R16. Pressing Start twice or changing values while running**
 
 #### **Precondition:** service running.
 
@@ -361,7 +414,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Press Stop, then Start | Only one notification and one set of announcements, new values take effect, no double speech | |
 | 3 | **Cleanup:** common | | |
 
-## R17. Long run with screen off
+<br>
+
+### **R17. Long run with screen off**
 
 #### **Precondition:** battery optimization allowed.
 
@@ -371,7 +426,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Repeat with battery optimization denied | Compare timing with step 1 | |
 | 3 | **Cleanup:** stop the service | | |
 
-## R18. Screen rotation and leaving the app
+<br>
+
+### **R18. Screen rotation and leaving the app**
 
 #### **Precondition:** service running.
 
@@ -384,7 +441,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 5 | Swipe app out of recents | Announcements and the notification continue, and Stop in the notification still works | |
 | 6 | **Cleanup:** stop the service | Service stops, notification is gone | |
 
-## R19. Device reboot
+<br>
+
+### **R19. Device reboot**
 
 #### **Precondition:** service running.
 
@@ -394,7 +453,9 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Open the app | Service did not restart on its own (expected, no boot receiver); app shows "Stopped." | |
 | 3 | **Cleanup:** none | | |
 
-## R20. Rapid toggling
+<br>
+
+### **R20. Rapid toggling**
 
 #### **Precondition:** valid departure minute set.
 
@@ -404,4 +465,3 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | End in the Stopped state | No notification, no audio | |
 | 3 | Check Settings > Battery for the app | No wake lock held | |
 | 4 | **Cleanup:** common | | |
-
