@@ -21,13 +21,13 @@ The following features are scoped for upcoming iterations to improve user experi
 
 
 
+  
+  
+  
+  
 
 
-
-
-
-
-## 4. Manual tests Sunny Day/Rainy Day
+## 5 Manual tests Sunny Day/Rainy Day
 # Departure announcer: manual test plan
 
 ## Common preconditions (apply to every test unless stated)
