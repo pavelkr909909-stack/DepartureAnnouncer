@@ -60,9 +60,9 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ---
 
-#### Sunny day (happy path)
+##### Sunny day (happy path)
 
-## S1. First launch defaults
+###### S1. First launch defaults
 
 **Precondition:** fresh install, app data cleared.
 
@@ -75,7 +75,7 @@ The following features are scoped for upcoming iterations to improve user experi
 | 5 | Check file boxes | Both say "No file selected" and are unticked | |
 | 6 | **Cleanup:** none | | |
 
-## S2. Start with an absolute departure minute
+###### S2. Start with an absolute departure minute
 
 **Precondition:** notification permission granted, battery-optimization prompt accepted, current time about :10.
 
@@ -88,7 +88,7 @@ The following features are scoped for upcoming iterations to improve user experi
 | 5 | Wait 2 minutes | Same announcement every minute, left value drops by 1 each time | |
 | 6 | **Cleanup:** common | Service stops, notification is gone | |
 
-## S3. Add-minutes mode
+###### S3. Add-minutes mode
 
 **Precondition:** as S2.
 
@@ -100,7 +100,7 @@ The following features are scoped for upcoming iterations to improve user experi
 | 4 | Check Left and listen | Left is 20, first announcement says 20 left | |
 | 5 | **Cleanup:** common | Service stops, notification is gone | |
 
-## S4. Repeat interval of 5 minutes
+###### S4. Repeat interval of 5 minutes
 
 **Precondition:** as S2.
 
@@ -111,7 +111,7 @@ The following features are scoped for upcoming iterations to improve user experi
 | 3 | Wait 5 minutes | Next announcement comes 5 minutes later (±2 s) and says 5 less left | |
 | 4 | **Cleanup:** common | Service stops, notification is gone | |
 
-## S5. Auto-switch to 1-minute interval
+###### S5. Auto-switch to 1-minute interval
 
 **Precondition:** auto-switch ticked, repeat 5 minutes.
 
@@ -122,7 +122,7 @@ The following features are scoped for upcoming iterations to improve user experi
 | 3 | Wait until fewer than 10 remain | Announcements come every minute (at exactly 10 left it is still the 5-minute interval) | |
 | 4 | **Cleanup:** common | Service stops, notification is gone | |
 
-## S6. File 1 plays before each announcement
+###### S6. File 1 plays before each announcement
 
 **Precondition:** none beyond common.
 
@@ -133,7 +133,7 @@ The following features are scoped for upcoming iterations to improve user experi
 | 3 | Wait for the next announcement | Chime then voice again | |
 | 4 | **Cleanup:** common, then untick File 1 | Service stops, File 1 unticked | |
 
-## S7. File 2 plays once at 10 minutes or less
+###### S7. File 2 plays once at 10 minutes or less
 
 **Precondition:** File 1 = `chime.mp3`, File 2 = `alert.mp3`, both ticked.
 
@@ -144,7 +144,7 @@ The following features are scoped for upcoming iterations to improve user experi
 | 3 | Wait for the following announcements | Chime, then voice only; the alert does not repeat | |
 | 4 | **Cleanup:** common | Service stops, notification is gone | |
 
-## S8. Screen off and locked
+###### S8. Screen off and locked
 
 **Precondition:** as S2, repeat 1 minute.
 
@@ -154,7 +154,7 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Lock the phone and wait 5 minutes | Announcements keep coming on time through the locked screen | |
 | 3 | **Cleanup:** unlock, stop the service | Service stops, notification is gone | |
 
-## S9. Stop from the app
+###### S9. Stop from the app
 
 **Precondition:** service running.
 
@@ -164,7 +164,7 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Check the UI | Button is gray and says "Start announcing", status says "Stopped." | |
 | 3 | **Cleanup:** none | | |
 
-## S10. Stop from the notification
+###### S10. Stop from the notification
 
 **Precondition:** service running.
 
@@ -174,7 +174,7 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Reopen the app | Shows "Start announcing" in gray | |
 | 3 | **Cleanup:** none | | |
 
-## S11. Settings persistence
+###### S11. Settings persistence
 
 **Precondition:** Files 1 and 2 picked and ticked.
 
@@ -184,7 +184,7 @@ The following features are scoped for upcoming iterations to improve user experi
 | 2 | Untick File 2, force-stop, reopen | File 2 stays unticked | |
 | 3 | **Cleanup:** clear app data | App returns to first-run state | |
 
-## S12. Over the full hour wording
+###### S12. Over the full hour wording
 
 **Precondition:** current time is about :50.
 
