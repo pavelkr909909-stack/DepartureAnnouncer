@@ -64,7 +64,7 @@ The following features are scoped for upcoming iterations to improve user experi
 
 ###### S1. First launch defaults
 
-#### **Precondition:** fresh install, app data cleared.
+####**Precondition:** fresh install, app data cleared.
 
 | # | Step | Expected result | Pass/Fail |
 |---|------|-----------------|-----------|
